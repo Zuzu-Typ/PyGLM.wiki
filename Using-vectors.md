@@ -1,5 +1,5 @@
 1. [Initialization](#Initialization)
-    - [with no arguments](#Initializaion-with-no-arguments)
+    - [with no arguments](#initialization-with-no-arguments)
     - [with single number](#Initialization-with-a-single-number)
     - [all components with numbers](#Initializing-all-components-with-numbers)
     - [copying a vector](#Copying-a-vector)
