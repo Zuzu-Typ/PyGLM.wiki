@@ -60,7 +60,6 @@ but `glm.vec2(glm.vec1(1), 2)` doesn't work.
 Instead of using vectors to initialize vectors, you can also use lists and other iterables.  
 e.g. `glm.vec2([1, 2])` returns vector `(1.0, 2.0)`  
 or `glm.vec3((3, 4), 5)` returns vector `(3.0, 4.0, 5.0)`  
-This also applies to any function of PyGLM that takes a vector.  
 (if you do not need this functionality, you might want to use PyGLM_FAST - see Building PyGLM)
 
 ### Objects that support the buffer protocol (numpy, bytes)
@@ -75,7 +74,6 @@ and `numpy.array(glm.vec3(4, 5, 6))` returns `array([4., 5., 6.], dtype=float32)
 
 Note: objects that use the buffer protocol _may_ request a reference instead of a copy of the object, meaning that if you change the 'copy', you'll also change the original.  
 
-Same as with iterators, this also applies to any function of PyGLM that takes a vector.  
 (if you do not need this functionality, you might want to use PyGLM_FAST - see Building PyGLM)
 
 ## Members
@@ -159,7 +157,7 @@ The length of a vector can be queried using `len()`.
 vec_length = len(vec2()) # returns 2
 ```
 ### getitem and setitem (`[]` operator)
-You can get the values of a vector using indexes.
+You can get the values of a vector using indices.
 ```Python
 v = vec2(1, 2)
 print(v[0]) # prints 1.0
