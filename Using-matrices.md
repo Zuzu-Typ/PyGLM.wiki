@@ -1,38 +1,35 @@
-1. [Initialization](#Initialization)
-    - [with no arguments](#initialization-with-no-arguments)
-    - [with single number](#Initialization-with-a-single-number)
-    - [all components with numbers](#Initializing-all-components-with-numbers)
-    - [copying a vector](#Copying-a-vector)
-    - [with larger vectors](#Initializing-vectors-with-larger-vectors)
-    - [with vectors and numbers](#Constructing-vectors-from-other-vectors-and-numbers)
-    - [Lists (and other iterables)](#lists-and-other-iterables)
-    - [Buffer protocol (numpy, bytes)](#objects-that-support-the-buffer-protocol-numpy-bytes)
-2. [Members](#Members)
-3. [Methods](#Methods)
-    - [The copy protocol](#the-copy-protocol)
-    - [To list / tuple](#to-list--tuple)
-4. [Operators](#Operators)
-    - [add](#add--operator)
-    - [sub](#sub--operator)
-    - [mul](#mul--operator)
-    - [div](#div--operator)
-    - [mod](#mod--operator)
-    - [floordiv](#floordiv--operator)
-    - [divmod](#divmod)
-    - [pow](#pow--operator)
-    - [len](#len)
-    - [getitem and setitem](#getitem-and-setitem--operator)
-    - [contains](#contains-in-operator)
-    - [richcompare](#richcompare-eg--operator)
-    - [iter](#iter)
+[//]: # (generated using SlashBack 0.2.0)
 
-## Initialization
-Matrices can be constructed in quite a few different ways.
-#### Initialization with no arguments
-Initializing a matrix without any additional arguments will return an identity matrix, meaning that it's values are set to `1` where column and row indices are equal and set to `0` otherwise.  
-This results in a diagonal line of ones from top left to bottom right.  
-Example:
-```Python
+  
+1.  [Initialization](#Initialization)  
+    *  [with no arguments](#initialization-with-no-arguments)  
+    *  [with single number](#Initialization-with-a-single-number)  
+    *  [all components with numbers](#Initializing-all-components-with-numbers)  
+    *  [copying a matrix](#Copying-a-matrix)  
+    *  [with vectors](#Constructing-matrices-from-vectors)  
+    *  [Lists \(and other iterables\)](#lists-and-other-iterables)  
+    *  [Buffer protocol \(numpy, bytes\)](#objects-that-support-the-buffer-protocol-numpy-bytes)  
+2.  [Methods](#Methods)  
+    *  [The copy protocol](#the-copy-protocol)  
+    *  [To list / tuple](#to-list--tuple)  
+3.  [Operators](#Operators)  
+    *  [add](#add--operator)  
+    *  [sub](#sub--operator)  
+    *  [mul](#mul--operator)  
+    *  [div](#div--operator)  
+    *  [len](#len)  
+    *  [getitem and setitem](#getitem-and-setitem--operator)  
+    *  [contains](#contains-in-operator)  
+    *  [richcompare](#richcompare-eg--operator)  
+    *  [iter](#iter)  
+  
+## Initialization  
+Matrices can be constructed in quite a few different ways\.  
+#### Initialization with no arguments  
+Initializing a matrix without any additional arguments will return an identity matrix, meaning that it's values are set to ``` 1 ``` where column and row indices are equal and set to ``` 0 ``` otherwise\.&nbsp;&nbsp;  
+This results in a diagonal line of ones from top left to bottom right\.&nbsp;&nbsp;  
+Example:  
+``` Python
 >>> print(glm.mat2())
 [ 1 | 0 ]
 [ 0 | 1 ]
@@ -46,12 +43,12 @@ Example:
 >>> print(glm.mat2x4())
 [ 1 | 0 | 0 | 0 ]
 [ 0 | 1 | 0 | 0 ]
-```
-#### Initialization with a single number
-Initializing a matrix with a single number returns a matrix similar to the identity matrices shown above.  
-The only difference is that instead of setting equal column and row indices to `1`, they're set to the provided number.  
-Example:
-```Python
+ ```  
+#### Initialization with a single number  
+Initializing a matrix with a single number returns a matrix similar to the identity matrices shown above\.&nbsp;&nbsp;  
+The only difference is that instead of setting equal column and row indices to ``` 1 ```, they're set to the provided number\.&nbsp;&nbsp;  
+Example:  
+``` Python
 >>> print(glm.mat2(3))
 [ 3 | 0 ]
 [ 0 | 3 ]
@@ -65,11 +62,11 @@ Example:
 >>> print(glm.mat2x4(1.5))
 [ 1.5 |   0 | 0 | 0 ]
 [   0 | 1.5 | 0 | 0 ]
-```
-#### Initializing all components with numbers
-A matrix `matNxM` can be initialized with _N_ x _M_ numbers, which will be copied (or may be converted) to their respective components.  
-Example:
-```Python
+ ```  
+#### Initializing all components with numbers  
+A matrix ``` matNxM ``` can be initialized with *N* x *M* numbers, which will be copied \(or may be converted\) to their respective components\.&nbsp;&nbsp;  
+Example:  
+``` Python
 >>> print(glm.mat2(1, 2, 3, 4))
 [ 1 | 2 ]
 [ 3 | 4 ]
@@ -79,16 +76,16 @@ Example:
 [  4 |  5 |  6 |  7 ]
 [  8 |  9 | 10 | 11 ]
 [ 12 | 13 | 14 | 15 ]
-```
-#### Copying a matrix
-A copy of a matrix can be obtained by initializing a matrix with an instance of a matrix.  
-i.e. `glm.mat2(glm.mat2(5, 2, 4, 3))` returns matrix `((5, 2), (4, 3))`  
-This is what's known as the copy constructor.
-#### Initializing matrices with other matrices
-You can initialize any matrix with another matrix (as long as they are from the same datatype).  
-Any values that don't fit into the new matrix are discarded and any values that aren't filled by the supplied matrix are padded up with values from the respective identity matrix.  
-Example:  
-```Python
+ ```  
+#### Copying a matrix  
+A copy of a matrix can be obtained by initializing a matrix with an instance of a matrix\.&nbsp;&nbsp;  
+i\.e\. ``` glm.mat2(glm.mat2(5, 2, 4, 3)) ``` returns matrix ``` ((5, 2), (4, 3)) ```&nbsp;&nbsp;  
+This is what's known as the copy constructor\.  
+#### Initializing matrices with other matrices  
+You can initialize any matrix with another matrix \(as long as they have the same datatype or size\)\.&nbsp;&nbsp;  
+Any values that don't fit into the new matrix are discarded and any values that aren't filled by the supplied matrix are padded up with values from the respective identity matrix\.&nbsp;&nbsp;  
+Example:&nbsp;&nbsp;  
+``` Python
 >>> print(glm.mat4( glm.mat2(9, 8, 7, 6) ))
 [ 9 | 8 | 0 | 0 ]
 [ 7 | 6 | 0 | 0 ]
@@ -122,169 +119,278 @@ Example:
 [ 2 | 1 | 1 ]
 
 >>> print(glm.imat2(glm.dmat2(7.9)))
-```
-# TODO
-#### Constructing vectors from other vectors and numbers
-As long as you don't use any `vec1`s in your equation, you can construct any vector from a combination of vectors and / or numbers if their sum equals the length of the target vector.  
-i.e. `glm.vec4(glm.vec2(1, 2), 3, 4)` returns vector `(1.0, 2.0, 3.0, 4.0)`  
-likewise `glm.vec3(5, glm.vec2(4, 3))` returns vector `(5.0, 4.0, 3.0)`  
+[ 7 | 0 ]
+[ 0 | 7 ]
+ ```  
+#### Constructing matrices from vectors  
+You can construct a ``` matNxM ``` from *N* vectors of length *M*, if they share the same datatype\.  
+Example:  
+``` Python
+>>> print(glm.mat2( glm.vec2(1, 2), glm.vec2(3, 4) )) # 2 vectors of length 2
+[ 1 | 2 ]
+[ 3 | 4 ]
 
-but `glm.vec2(glm.vec1(1), 2)` doesn't work.  
-`glm.vec3(glm.vec2(1, 2), glm.vec2(3, 4))` also doesn't work.
-### Lists (and other iterables)
-Instead of using vectors to initialize vectors, you can also use lists and other iterables.  
-e.g. `glm.vec2([1, 2])` returns vector `(1.0, 2.0)`  
-or `glm.vec3((3, 4), 5)` returns vector `(3.0, 4.0, 5.0)`  
-(if you do not need this functionality, you might want to use PyGLM_FAST - see Building PyGLM)
+>>> print(glm.mat2x4( glm.vec4(1, 2, 3, 4), glm.vec4(5, 6, 7, 8) )) # 2 vectors of length 4
+[ 1 | 2 | 3 | 4 ]
+[ 5 | 6 | 7 | 8 ]
 
-### Objects that support the buffer protocol (numpy, bytes)
-A few objects in Python support a functionality called the buffer protocol.  
-One such example would be the Python `bytes` type or `numpy.array`.  
-PyGLM also supports this protocol and thus can be converted to or from any other object that supports it, granted it's in a fitting format.  
-e.g. `bytes(glm.u8vec2(1,2))` returns `b'\x01\x02'`  
-and `glm.u8vec2(b'\x01\x02')` returns an 8-bit unsigned integer vector `(1, 2)`
+>>> print(glm.mat4x2( glm.vec2(1, 2), glm.vec2(3, 4), glm.vec2(5, 6), glm.vec2(7, 8) )) # 4 vectors of length 2
+[ 1 | 2 ]
+[ 3 | 4 ]
+[ 5 | 6 ]
+[ 7 | 8 ]
+ ```  
+  
+### Lists \(and other iterables\)  
+Instead of using matrices, you can use matrix\-like lists / tuples in most cases\.  
+For example, you can initialize a matrix with a matrix\-like tuple:  
+``` Python
+>>> print(glm.mat2( ((1, 2), (3, 4)) ))
+[ 1 | 2 ]
+[ 3 | 4 ]
+ ```   
+Or use it on one handside of a numeric operator:  
+``` Python
+>>> m22 = glm.mat2()
+>>> print(m22)
+[ 1 | 0 ]
+[ 0 | 1 ]
 
-or `glm.vec3(numpy.array([4,5,6]))` returns vector `(4.0, 5.0, 6.0)`  
-and `numpy.array(glm.vec3(4, 5, 6))` returns `array([4., 5., 6.], dtype=float32)`  
+>>> print(m22 + ((4, 3), (2, 1)))
+[ 5 | 3 ]
+[ 2 | 2 ]
+ ```  
+It is also accepted by most functions:  
+``` Python
+>>> print(glm.inverse( ((1,2),(3,4)) ))
+[   -2 |    1 ]
+[  1.5 | -0.5 ]
+ ```   
+  
+### Objects that support the buffer protocol \(numpy, bytes\)  
+A few objects in Python support a functionality called the buffer protocol\.&nbsp;&nbsp;  
+One such example would be the Python ``` bytes ``` type or ``` numpy.array ```\.&nbsp;&nbsp;  
+PyGLM also supports this protocol and thus can be converted to or from any other object that supports it, granted it's in a fitting format\.&nbsp;&nbsp;  
+Examples:  
+``` Python
+>>> narr = numpy.array(glm.mat4())
+>>> print(narr)
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]
+ 
+>>> print(glm.mat4(narr))
+[ 1 | 0 | 0 | 0 ]
+[ 0 | 1 | 0 | 0 ]
+[ 0 | 0 | 1 | 0 ]
+[ 0 | 0 | 0 | 1 ]
+ ```  
+  
+*Note: objects that use the buffer protocol may request a reference instead of a copy of the object, meaning that if you change the 'copy', you'll also change the original\.*  
+  
+## Methods  
+Any matrix type implements the following methods:  
+  
+### Length  
+You can acquire the length of a matrix with the ``` length() ``` method\.  
+It will give you the same result as the builtin ``` len(<matrix>) ``` method\.  
+  
+### The copy protocol  
+Matrices support the copy protocol \(see [here](https://docs.python.org/3/library/copy.html)\)\.&nbsp;&nbsp;  
+You can use ``` copy.copy(<matrix>) ``` or ``` copy.deepcopy(<matrix>) ``` to get a copy of a matrix\.  
+  
+### To list / tuple  
+Any matrix type has a ``` to_list() ``` and a ``` to_tuple() ``` function, which returns the vector's data represented as a list or tuple respectively\.  
+Example:  
+``` Python
+>>> print(glm.mat4().to_list())
+[[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
 
-Note: objects that use the buffer protocol _may_ request a reference instead of a copy of the object, meaning that if you change the 'copy', you'll also change the original.  
+>>> print(glm.mat4().to_tuple())
+((1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0))
+ ```  
+## Operators  
+Matrix types support a bunch of operators\.  
+### add \(``` + ``` operator\)  
+Matrices support addition with other matrices and numbers\.  
+Only matrices of the same shape and type can be used\.  
+``` Python
+sum1 = mat2(1, 2, 3, 4) + mat2(1, 0, 1, 0) # returns mat2(2, 2, 4, 4)
+sum2 = mat2(1, 2, 3, 4) + 4                # returns mat2(5, 6, 7, 8)
+ ```  
+Note: Only square matrices allow for left side addition of numbers  
+### sub \(``` - ``` operator\)  
+Matrices support subtraction with other matrices and numbers\.&nbsp;&nbsp;  
+``` Python
+diff1 = mat2(1, 2, 3, 4) - mat2(1, 0, 1, 0) # returns mat2(0, 2, 2, 4)
+diff2 = mat2(1, 2, 3, 4) - 4                # returns mat2(-3, -2, -1, 0)
+ ```  
+Note: Only square matrices allow for left side subtration of numbers  
+### mul \(``` * ``` operator\)  
+Matrices support multiplication with vectors, other matrices and numbers\.&nbsp;&nbsp;  
+Multiplying a matrix with a number multiplies each component with that number\.  
+``` Python
+prod = mat2(1, 2, 3, 4) * 4 # returns mat2(4, 8, 12, 16)
+ ```  
+Multiplying a matrix with a vector is a bit more complex\.  
+If you have a ``` matNxM ``` matrix, you can either  
+left\-side multiply it with a length *M* vector and get a length *N* vector in return  
+``` Python
+prod1 = vec3(7, 8, 9) * mat2x3((1, 2, 3), (4, 5, 6))
+# returns vec2(
+#      7 * 1 + 8 * 2 + 9 * 3,
+#      7 * 4 + 8 * 5 + 9 * 6
+#    )
+#    = vec2(50, 122)
+prodx = vec4(a, b, c, d) * mat3x4((m00, m01, m02, m03), (m10, m11, m12, m13), (m20, m21, m22, m23))
+# returns vec3(
+#      a * m00 + b * m01 + c * m02 + d * m03,
+#      a * m10 + b * m11 + c * m12 + d * m13,
+#      a * m20 + b * m21 + c * m22 + d * m23
+#    )
+ ```  
+or right\-side multiply it with a length *N* vector and get a length *M* vector in return\.  
+``` Python
+prod1 = mat2x3((1, 2, 3), (4, 5, 6)) * vec2(7, 8)
+# returns vec3(
+#      7 * 1 + 8 * 4,
+#      7 * 2 + 8 * 5,
+#      7 * 3 + 8 * 6
+#    )
+#    = vec3(39, 54, 69)
+prodx = mat3x4((m00, m01, m02, m03), (m10, m11, m12, m13), (m20, m21, m22, m23)) * vec3(a, b, c)
+# returns vec4(
+#      a * m10 + b * m10 + c * m20,
+#      a * m11 + b * m11 + c * m21,
+#      a * m12 + b * m12 + c * m22,
+#      a * m13 + b * m13 + c * m23
+#    )
+ ```  
+Now for the most complex part\.  
+Matrix\-matrix multiplication\.  
+You can only multiply a ``` matAxB ``` with a ``` matCxA ``` matrix and it will return a ``` matCxB ``` matrix\.  
+``` Python
+mat2x3() * mat4x2() # returns a mat4x3
+mat3x2() * mat2x4() # error - these matrices are incompatible
+mat2x4() * mat2x4() # error - these matrices are incompatible
+mat2x2() * mat2x2() # returns a mat2x2
+mat3x3() * mat2x3() # returns a mat2x3
+ ```  
+The actual computation is a combination of multiplication and addition\.  
+Okay, so this may be a bit difficult to grasp at first:  
+Each component of the resulting matrix is the sum of each component of the *first* matrix' respective *row*   
+multiplied by the components of the *second* matrix' respective *column*\.  
+**Keep in mind, that glm's columns and rows are in the opposite order**, so this gets even more complicated\.  
+Lets try to visualize it using an example:  
+``` Python
+>>> m24 = glm.mat2x4(1, 2, 3, 4, 5, 6, 7, 8)
+>>> print(m24)
+[ 1 | 2 | 3 | 4 ]
+[ 5 | 6 | 7 | 8 ]
+>>> m22 = glm.mat2(4, 3, 2, 1)
+>>> print(m22)
+[ 4 | 3 ]
+[ 2 | 1 ]
+>>> print(m24 * m22)
+[ 19 | 26 | 33 | 40 ]
+[  7 | 10 | 13 | 16 ]
 
-(if you do not need this functionality, you might want to use PyGLM_FAST - see Building PyGLM)
+result = mat2x4(
+		(
+            m24[0, 0] * m22[0, 0] + m24[1, 0] * m22[0, 1],
+		    m24[0, 1] * m22[0, 0] + m24[1, 1] * m22[0, 1],
+		    m24[0, 2] * m22[0, 0] + m24[1, 2] * m22[0, 1],
+		    m24[0, 3] * m22[0, 0] + m24[1, 3] * m22[0, 1]
+		),
+		(
+		    m24[0, 0] * m22[1, 0] + m24[1, 0] * m22[1, 1],
+		    m24[0, 1] * m22[1, 0] + m24[1, 1] * m22[1, 1],
+		    m24[0, 2] * m22[1, 0] + m24[1, 2] * m22[1, 1],
+		    m24[0, 3] * m22[1, 0] + m24[1, 3] * m22[1, 1]
+		)
+	)
+ ```   
+### div \(``` / ``` operator\)  
+Matrices support division with numbers, vectors and other matrices\.&nbsp;&nbsp;  
+``` Python
+quot = mat2(1, 2, 3, 4) / 2 # returns mat2(0.5, 1, 1.5, 2)
+ ```  
+Only square matrices can support division with other matrices and vectors\.  
+If a matrix is divided by a vectore or vice versa, the matrix is simply inversed \(*LINK GOES HERE*\) and multiplied with that vector instead\.  
+``` Python
+>>> m22 = mat2(1, 2, 3, 4)
+>>> v2 = vec2(5, 6)
+>>> m22 / v2
+vec2( -1, 2 )
+>>> glm.inverse(m22) * v2
+vec2( -1, 2 )
+ ```  
+Division with other matrices follows the same scheme\.  
+The right handside matrix is inversed and then multiplied by the other matrix\.  
+``` Python
+>>> m22 = mat2(1, 2, 3, 4)
+>>> m22 / mat2(8, 7, 6, 5)
+[   8 |   9 ]
+[  -9 | -10 ]
+>>> m22 * glm.inverse(mat2(8, 7, 6, 5))
+[   8 |   9 ]
+[  -9 | -10 ]
+ ```  
+### len  
+The length of a matrix \(i\.e\. the column count\) can be queried using ``` len() ```\.  
+``` Python
+mat_length = len(mat2x4()) # returns 2
+ ```  
+### getitem and setitem \(``` [] ``` operator\)  
+You can get the values of a matrix using indices\.  
+``` Python
+m = mat2x3(1, 2, 3, 4, 5, 6)
+print(m[0])    # prints mvec3(1, 2, 3)
+print(m[1])    # prints mvec3(4, 5, 6)
+print(m[0, 2]) # prints 3
+print(m[1, 0]) # prints 4
+ ```  
+Note: *mvec is a special vector type, that references the values of the matrix it came from\.  
+I\.e\. if you change the mvec's values, you will do so with the values of the matrix too\.*  
+  
+You can also set the values\.  
+``` Python
+>>> m    = mat2(1, 2, 3, 4)
+>>> m[0] = vec2(5, 6)
+>>> print(m)
+[ 5 | 6 ]
+[ 3 | 4 ]
+ ```  
+### contains \(``` in ``` operator\)  
+You can query wether or not a value is contained by a matrix using the ``` in ``` operator\.  
+``` Python
+>>> m = mat2(1, 2, 3, 4)
+>>> vec2(1, 2) in m
+True
+>>> vec2(2, 3) in m
+False
+>>> 3 in m
+True
+>>> 0 in m
+False
+ ```  
+### richcompare \(e\.g\. ``` == ``` operator\)  
+You can compare matrices using the equals and not\-equals richcompare operators:  
+``` Python
+mat2(1, 2, 3, 4) == mat2(1, 2, 3, 4)                # True
+mat2(1, 2, 3, 4) == mat2(3, 4, 1, 2)                # False
+mat2(1, 2, 3, 4) == mat3(1, 2, 3, 4, 5, 6, 7, 8, 9) # False
 
-## Members
-A vector has a member for each of it's values.  
-`vec1` has members: `(x)`  
-`vec2` has members: `(x, y)`  
-`vec3` has members: `(x, y, z)`  
-`vec4` has members: `(x, y, z, w)`  
-
-Using swizzling, you can also construct vectors from up to four members:
-```Python
-v  = vec4(1, 2, 3, 4)
-v2 = v.xy             # returns vec2(1, 2)
-v3 = v.zw             # returns vec2(3, 4)
-v4 = v.xxxw           # returns vec4(1, 1, 1, 4)
-```
-
-## Methods
-Any vector type implements the following methods:
-
-### The copy protocol
-Vectors support the copy protocol (see [here](https://docs.python.org/2/library/copy.html)).  
-You can use `copy.copy(<vector>)` or `copy.deepcopy(<vector>)` to get a copy of a vector.
-
-### To list / tuple
-Any vector type has a `to_list()` and a `to_tuple()` function, which return's the vector's data represented as a list or tuple respectively.
-
-## Operators
-Vector types support a _lot_ of operators.
-### add (`+` operator)
-Vectors support addition with other vectors and numbers.  
-```Python
-sum1 = vec2(1, 2) + vec2(4, 0) # returns vec2(5, 2)
-sum2 = vec2(1, 2) + 4          # returns vec2(5, 6)
-```
-### sub (`-` operator)
-Vectors support subtraction with other vectors and numbers.  
-```Python
-diff1 = vec2(1, 2) - vec2(4, 0) # returns vec2(-3,  2)
-diff2 = vec2(1, 2) - 4          # returns vec2(-3, -2)
-```
-### mul (`*` operator)
-Vectors support multiplication with other vectors and numbers.  
-```Python
-prod1 = vec2(1, 2) * vec2(4, 0) # returns vec2(4, 0)
-prod2 = vec2(1, 2) * 4          # returns vec2(4, 8)
-```
-### div (`/` operator)
-Vectors support division with other vectors and numbers.  
-```Python
-quot1 = vec2(1, 2) / vec2(4, 0.5) # returns vec2(0.25, 4  )
-quot2 = vec2(1, 2) / 4            # returns vec2(0.25, 0.5)
-```
-### mod (`%` operator)
-Vectors support modulo operations with other vectors and numbers.  
-```Python
-mod1 = vec2(1, 2) % vec2(4, 2) # returns vec2(1, 0)
-mod2 = vec2(1, 2) % 4            # returns vec2(1, 2)
-```
-### floordiv (`//` operator)
-Vectors support floored division with other vectors and numbers.  
-```Python
-fquot1 = vec2(1, 2) // vec2(4, 0.5) # returns vec2(0, 4)
-fquot2 = vec2(1, 2) // 4            # returns vec2(0, 0)
-```
-### divmod
-Vectors support combined floor division and modulo operations with other vectors and numbers.  
-```Python
-divmod1 = divmod(vec2(1, 2), vec2(4, 2)) # returns (vec2(0, 1), vec2(1, 0))
-divmod2 = divmod(vec2(1, 2), 4)          # returns (vec2(0, 0), vec2(1, 2))
-```
-### pow (`**` operator)
-Vectors support pow operations with other vectors and numbers.  
-```Python
-pow1 = vec2(1, 2) ** vec2(4, 2) # returns vec2(1,  4)
-pow2 = vec2(1, 2) ** 4          # returns vec2(1, 16)
-```
-### len
-The length of a vector can be queried using `len()`.
-```Python
-vec_length = len(vec2()) # returns 2
-```
-### getitem and setitem (`[]` operator)
-You can get the values of a vector using indices.
-```Python
-v = vec2(1, 2)
-print(v[0]) # prints 1.0
-print(v[1]) # prints 2.0
-```
-Likewise you can set the values.
-```Python
-v    = vec2(1, 2)
-v[0] = 9
-print(v.x) # prints 9.0
-```
-### contains (`in` operator)
-You can query wether or not a value is contained by a vector using the `in` operator.
-```Python
-v     = vec2(1, 2)
-true  = 2    in v
-false = 2.01 in v
-```
-### richcompare (e.g. `==` operator)
-You can compare vectors using the richcompare operators:
-```Python
-vec2(1, 2) == vec2(1, 2)    # true
-vec2(1, 2) == vec2(2, 2)    # false
-vec2(1, 2) == vec3(1, 2, 3) # false
-vec2(1, 2) == dvec2(1, 2)   # true
-
-vec2(1, 2) != vec2(1, 2)    # false
-vec2(1, 2) != vec2(2, 2)    # true
-vec2(1, 2) != vec3(1, 2, 3) # true
-vec2(1, 2) != dvec2(1, 2)   # false
-
-vec2(1, 2) < vec2(5, 5)     # vec2(1, 1)
-vec2(1, 2) < vec2(2, 2)     # vec2(1, 0)
-vec2(1, 2) < vec2(0, 0)     # vec2(0, 0)
-
-vec2(1, 2) <= vec2(5, 5)    # vec2(1, 1)
-vec2(1, 2) <= vec2(2, 2)    # vec2(1, 1)
-vec2(1, 2) <= vec2(0, 0)    # vec2(0, 0)
-
-vec2(1, 2) > vec2(5, 5)     # vec2(0, 0)
-vec2(1, 2) > vec2(2, 2)     # vec2(0, 0)
-vec2(1, 2) > vec2(0, 0)     # vec2(1, 1)
-
-vec2(1, 2) >= vec2(5, 5)     # vec2(0, 0)
-vec2(1, 2) >= vec2(2, 2)     # vec2(0, 1)
-vec2(1, 2) >= vec2(0, 0)     # vec2(1, 1)
-```
-### iter
-You can generate an iterable from vectors using `iter()`.
-```Python
-v  = vec2(1, 2)
-it = iter(v)
-print(next(it)) # prints 1.0
-print(next(it)) # prints 2.0
-```
+mat2(1, 2, 3, 4) != mat2(1, 2, 3, 4)                # False
+mat2(1, 2, 3, 4) != mat2(3, 4, 1, 2)                # True
+mat2(1, 2, 3, 4) != mat3(1, 2, 3, 4, 5, 6, 7, 8, 9) # True
+ ```  
+### iter  
+You can generate an iterable from matrices using ``` iter() ```\.  
+``` Python
+m  = mat2(1, 2, 3, 4)
+it = iter(m)
+print(next(it)) # prints mvec2(1, 2)
+print(next(it)) # prints mvec2(3, 4)
+ ```
