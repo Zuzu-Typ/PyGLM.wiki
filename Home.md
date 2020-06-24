@@ -1,5 +1,16 @@
-The wiki has just started existing and thus doesn't have any content yet.
+### Welcome to PyGLM's wiki page
+The wiki is still pretty young and not at all complete.
 
-If you seek information on how to use PyGLM, please try using tutorials and reference sheets for the C++ version of GLM.
+Currently there is no reference for most of PyGLM's functions, so please refer to the Python help information.
+```
+>>> help(glm.identity)
+Help on built-in function identity in module glm:
 
-Thank you!
+identity(...)
+    identity(matrix_type) -> matrix
+    Builds an identity matrix.
+```
+
+Feel free to browse through the other wiki pages.
+
+Thank you for using PyGLM!
