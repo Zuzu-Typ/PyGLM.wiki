@@ -1,3 +1,6 @@
+# [1.99.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.1)
+Fixed missing number object conversion functionality that allows PyGLM to use non-standard number types, such as numpy.float32 (#84).
+
 # [1.99.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.0)
 PyGLM is now (fully) compatible with lists / tuples or buffer protocol types, such as NumPy's arrays.
 Performance is slightly touched due to these measures - sometimes in a good and sometimes in a bad way.
