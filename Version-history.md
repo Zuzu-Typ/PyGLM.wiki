@@ -1,3 +1,11 @@
+# [1.99.2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.2)
++ Added `hash()` function support
++ Added `@` (matmul) operator
++ Fixed number checker
++ Updated Traivs-CI script
+
+And a few minor changes
+
 # [1.99.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.1)
 Fixed missing number object conversion functionality that allows PyGLM to use non-standard number types, such as numpy.float32 (#84).
 
