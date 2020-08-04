@@ -34,6 +34,6 @@ If you **need a specific experimental extension**, feel free to **submit a featu
 I try adding them on a one-by-one basis.
 
 #### Why are Python versions prior to 3.5 no longer supported?
-Starting with version [0.5.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.5.0b1) I decided to use C++ to build Python, using [glm](https://glm.g-truc.net/) under the hood - which requires C++ 11 or upwards.  
+Starting with version [0.5.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.5.0b1) I decided to use C++ to build PyGLM, using [glm](https://glm.g-truc.net/) under the hood - which requires C++ 11 or upwards.  
 Only Python versions 3.5+ support C++ 11, thus I was forced to stop supporting older versions.  
 The last version to support Python 2 and <3.5 is [0.4.8b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.4.8b1).
