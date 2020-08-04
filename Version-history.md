@@ -1,3 +1,6 @@
+# [1.99.3](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.3)
+Added support for setattr scalars ([#89](https://github.com/Zuzu-Typ/PyGLM/pull/89))
+
 # [1.99.2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.2)
 + Added `hash()` function support
 + Added `@` (matmul) operator
