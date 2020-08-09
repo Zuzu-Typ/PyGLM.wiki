@@ -1,3 +1,6 @@
+# [2.0.0a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a1)
+Added support for pickling ([#91](https://github.com/Zuzu-Typ/PyGLM/issues/91))
+
 # [1.99.3](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.99.3)
 Added support for setattr scalars ([#89](https://github.com/Zuzu-Typ/PyGLM/pull/89))
 
