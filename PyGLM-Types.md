@@ -10,7 +10,7 @@ These types represent either **vectors**, **matrices** or **quaternions** or an 
 They support a lot of operations necessary in **linear algebra**\.&nbsp;&nbsp;  
 Vector types are expressed as **glm\.vecN** \(*N* being the length\)\.&nbsp;&nbsp;  
 For example a **2D** vector would be expressed as ``` glm.vec2 ```\.  
-Refer to [using vectors](https://github.com/Zuzu-Typ/PyGLM/wiki/Using-vectors) for a complete type reference\.  
+Refer to [using vectors](Using-vectors) for a complete type reference\.  
   
 2.  A **matrix** is a **2 dimensional array** of numbers ranging from **2x2** \(4 numbers\) to **4x4** \(16 numbers\)\.&nbsp;&nbsp;  
 They aid in a lot of complex vector manipulations\.&nbsp;&nbsp;  
