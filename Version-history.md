@@ -1,3 +1,12 @@
+# [2.0.0a2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a2)
++ Updated documentation ([#26](https://github.com/Zuzu-Typ/PyGLM/issues/26))
++ Fixed mvec functions ([#96](https://github.com/Zuzu-Typ/PyGLM/issues/96))
++ Added `setSeed()` function ([#97](https://github.com/Zuzu-Typ/PyGLM/issues/97))
++ Added support for GLM_GTX_matrix_transform_2d extension ([#98](https://github.com/Zuzu-Typ/PyGLM/issues/98))
++ Added support for numeric datatypes to arrays
++ Updated PyGLM vs NumPy comparison
++ Using pytest to test now
+
 # [2.0.0a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a1)
 Added support for pickling ([#91](https://github.com/Zuzu-Typ/PyGLM/issues/91))
 
