@@ -1,29 +1,23 @@
 [//]: # (generated using SlashBack 0.2.0)
 
+# Using Matrices  
   
 1.  [Initialization](#Initialization)  
     *  [with no arguments](#initialization-with-no-arguments)  
+    *  [with single number](#Initialization-with-a-single-number)  
     *  [all components with numbers](#Initializing-all-components-with-numbers)  
-    *  [copying a quaternion](#Copying-a-quaternion)  
-    *  [converting a quaternion](#Converting-a-quaternion)  
-    *  [with vectors](#Initializing-quaternions-with-vectors)  
-        *  [scalar and vector](#Initialization-with-a-scalar-and-a-vector)  
-        *  [two vec3s](#Constructing-quaternions-from-two-vec3s)  
-        *  [euler angles](#Constructing-quaternions-from-euler-angles)  
-    *  [conversion from mat3 or mat4](#Converting-a-mat3-or-mat4-to-a-quaternion)  
-    *  [lists \(and other iterables\)](#lists-and-other-iterables)  
-    *  [buffer protocol \(numpy, bytes\)](#objects-that-support-the-buffer-protocol-numpy-bytes)  
-2.  [Members](#Members)  
-3.  [Methods](#Methods)  
+    *  [copying a matrix](#Copying-a-matrix)  
+    *  [with vectors](#Constructing-matrices-from-vectors)  
+    *  [Lists \(and other iterables\)](#lists-and-other-iterables)  
+    *  [Buffer protocol \(numpy, bytes\)](#objects-that-support-the-buffer-protocol-numpy-bytes)  
+2.  [Methods](#Methods)  
     *  [The copy protocol](#the-copy-protocol)  
     *  [Pickling](#pickling)  
-4.  [Operators](#Operators)  
+    *  [To list / tuple](#to-list--tuple)  
+3.  [Operators](#Operators)  
     *  [add](#add--operator)  
     *  [sub](#sub--operator)  
     *  [mul](#mul--operator)  
-        *  [quat \* quat](#quat--quat)  
-        *  [quat \* scalar](#quat--scalar)  
-        *  [quat \* vec](#quat--vec)  
     *  [matmul](#matmul--operator)  
     *  [div](#div--operator)  
     *  [len](#len)  
@@ -34,234 +28,402 @@
     *  [hash](#hash)  
   
 ## Initialization  
-There are a few different ways of constructing a quaternion\.&nbsp;&nbsp;  
+Matrices can be constructed in quite a few different ways\.  
 #### Initialization with no arguments  
-Initializing a quaternion without any additional arguments will set the scalar part \(``` w ```\) to 1 and the vector parts \(``` x, y, z ```\) to 0 \(of the respective type\)\.&nbsp;&nbsp;  
+Initializing a matrix without any additional arguments will return an identity matrix, meaning that it's values are set to ``` 1 ``` where column and row indices are equal and set to ``` 0 ``` otherwise\.&nbsp;&nbsp;  
+This results in a diagonal line of ones from top left to bottom right\.&nbsp;&nbsp;  
 Example:  
 ``` Python
-quat() # returns quaternion (1 + 0i + 0j + 0k), where i, j and k are imaginary numbers
+>>> print(glm.mat2())
+[ 1 | 0 ]
+[ 0 | 1 ]
+
+>>> print(glm.mat4())
+[ 1 | 0 | 0 | 0 ]
+[ 0 | 1 | 0 | 0 ]
+[ 0 | 0 | 1 | 0 ]
+[ 0 | 0 | 0 | 1 ]
+
+>>> print(glm.mat2x4())
+[ 1 | 0 | 0 | 0 ]
+[ 0 | 1 | 0 | 0 ]
  ```  
-*Note: The component order of quaternions were inconsistent in PyGLM versions prior to 2\.0\.0\.*  
+#### Initialization with a single number  
+Initializing a matrix with a single number returns a matrix similar to the identity matrices shown above\.&nbsp;&nbsp;  
+The only difference is that instead of setting equal column and row indices to ``` 1 ```, they're set to the provided number\.&nbsp;&nbsp;  
+Example:  
+``` Python
+>>> print(glm.mat2(3))
+[ 3 | 0 ]
+[ 0 | 3 ]
+
+>>> print(glm.mat4(0))
+[ 0 | 0 | 0 | 0 ]
+[ 0 | 0 | 0 | 0 ]
+[ 0 | 0 | 0 | 0 ]
+[ 0 | 0 | 0 | 0 ]
+
+>>> print(glm.mat2x4(1.5))
+[ 1.5 |   0 | 0 | 0 ]
+[   0 | 1.5 | 0 | 0 ]
+ ```  
 #### Initializing all components with numbers  
-A quaternion can be initialized with 4 numbers, which will be copied \(or may be converted\) to their components\.&nbsp;&nbsp;  
+A matrix ``` matNxM ``` can be initialized with *N* x *M* numbers, which will be copied \(or may be converted\) to their respective components\.&nbsp;&nbsp;  
 Example:  
 ``` Python
-quat(1, 2, 3, 4) # returns quaternion (1 + 2i + 3j + 4k)
+>>> print(glm.mat2(1, 2, 3, 4))
+[ 1 | 2 ]
+[ 3 | 4 ]
+
+>>> print(glm.mat4(*range(16)))
+[  0 |  1 |  2 |  3 ]
+[  4 |  5 |  6 |  7 ]
+[  8 |  9 | 10 | 11 ]
+[ 12 | 13 | 14 | 15 ]
  ```  
-#### Copying a quaternion  
-A copy of a quaternion can be obtained by initializing a quaternion with another instance of a quaternion\.&nbsp;&nbsp;  
-I\.e\. ``` quat(quat(1, 2, 3, 4)) ``` returns quaternion ``` (1 + 2i + 3j + 4k) ```&nbsp;&nbsp;  
+#### Copying a matrix  
+A copy of a matrix can be obtained by initializing a matrix with an instance of a matrix\.&nbsp;&nbsp;  
+i\.e\. ``` glm.mat2(glm.mat2(5, 2, 4, 3)) ``` returns matrix ``` ((5, 2), (4, 3)) ```&nbsp;&nbsp;  
 This is what's known as the copy constructor\.  
-#### Converting a quaternion  
-To convert a quaternion from one data type to another, the target data type can simply be initialized with the source\.  
+#### Initializing matrices with other matrices  
+You can initialize any matrix with another matrix \(as long as they have the same datatype or size\)\.&nbsp;&nbsp;  
+Any values that don't fit into the new matrix are discarded and any values that aren't filled by the supplied matrix are padded up with values from the respective identity matrix\.&nbsp;&nbsp;  
+Example:&nbsp;&nbsp;  
 ``` Python
->>> quat(dquat(1, 2, 3, 4))
-quat( 1, 2, 3, 4 )
+>>> print(glm.mat4( glm.mat2(9, 8, 7, 6) ))
+[ 9 | 8 | 0 | 0 ]
+[ 7 | 6 | 0 | 0 ]
+[ 0 | 0 | 1 | 0 ]
+[ 0 | 0 | 0 | 1 ]
+
+>>> m44 = glm.mat4(*range(16))
+>>> print(m44)
+[  0 |  1 |  2 |  3 ]
+[  4 |  5 |  6 |  7 ]
+[  8 |  9 | 10 | 11 ]
+[ 12 | 13 | 14 | 15 ]
+
+>>> print(glm.mat2(m44))
+[ 0 | 1 ]
+[ 4 | 5 ]
+
+>>> m32 = glm.mat3x2(6, 5, 4, 3, 2, 1)
+>>> print(m32)
+[ 6 | 5 ]
+[ 4 | 3 ]
+[ 2 | 1 ]
+
+>>> print(glm.mat2x3(m32))
+[ 6 | 5 | 0 ]
+[ 4 | 3 | 0 ]
+
+>>> print(glm.mat3(m32))
+[ 6 | 5 | 0 ]
+[ 4 | 3 | 0 ]
+[ 2 | 1 | 1 ]
+
+>>> print(glm.imat2(glm.dmat2(7.9)))
+[ 7 | 0 ]
+[ 0 | 7 ]
  ```  
-*Note: This feature may not be available in PyGLM versions prior to 2\.0\.0*  
-#### Initializing quaternions with vectors  
-##### Initialization with a scalar and a vector  
-You can initialize the scalar part \(``` w ```\) of the quaternion with a number and the vector part \(``` x, y, z ```\) with a ``` vec3 ``` \(or ``` dvec3 ``` respectively\)\.  
+#### Constructing matrices from vectors  
+You can construct a ``` matNxM ``` from *N* vectors of length *M*, if they share the same datatype\.  
 Example:  
 ``` Python
-quat(1, vec3(2, 3, 4)) # returns quaternion (1 + 2i + 3j + 4k)
+>>> print(glm.mat2( glm.vec2(1, 2), glm.vec2(3, 4) )) # 2 vectors of length 2
+[ 1 | 2 ]
+[ 3 | 4 ]
+
+>>> print(glm.mat2x4( glm.vec4(1, 2, 3, 4), glm.vec4(5, 6, 7, 8) )) # 2 vectors of length 4
+[ 1 | 2 | 3 | 4 ]
+[ 5 | 6 | 7 | 8 ]
+
+>>> print(glm.mat4x2( glm.vec2(1, 2), glm.vec2(3, 4), glm.vec2(5, 6), glm.vec2(7, 8) )) # 4 vectors of length 2
+[ 1 | 2 ]
+[ 3 | 4 ]
+[ 5 | 6 ]
+[ 7 | 8 ]
  ```  
-##### Constructing quaternions from two vec3s  
-You can construct a quaternion from two length 3 vectors, which will return a rotation quaternion, that equals the rotation around an orthagonal axis between first direction to the other\.  
-Example:  
-``` Python
->>> a = vec3(1, -2, 3)
->>> b = vec3(-4, 5, -6)
->>> q = quat(a, b) # rotation from b to a
->>> b_rot = b * q
->>> print(normalize(a))
-vec3(  0.267261, -0.534522,  0.801784 )
->>> print(normalize(b_rot))
-vec3(  0.267261, -0.534523,  0.801784 ) # there may be a few rounding differences
- ```  
-##### Constructing quaternions from euler angles  
-You can create a quaternion from a single ``` vec3 ```, containing 3 angles known as euler angles\.  
-They have the following structure: ``` vec3(pitch, yaw, roll) ```, where each angle is a radian value\.  
   
-* Pitch is the rotation arount the X\-axis  
-* Yaw is the rotation arount the Y\-axis  
-* Roll is the rotation arount the Z\-axis  
-  
-Example:  
-``` Python
->>> euler_angles = radians(vec3(10, 20, 30))
->>> q = quat(euler_angles)
->>> degrees(pitch(q))
-9.999998855319275
->>> degrees(yaw(q))
-20.000001125733135
->>> degrees(roll(q))
-30.000000834826057
- ```  
-#### Converting a mat3 or mat4 to a quaternion  
-You can initialize a quaternion with a mat3x3 \(or mat4x4, which will be converted to a mat3x3\), to get a quaternion with the same rotational effect\.  
 ### Lists \(and other iterables\)  
-Instead of using quaternions, vectors or matrices to initialize vectors, you can also use lists and other iterables\.&nbsp;&nbsp;  
-In most cases, ``` (1, 2, 3) ``` will be interpreted as a ``` vec3(1, 2, 3) ``` of a fitting type\.  
-``` (1, 2, 3, 4) ``` may be interpreted as a ``` vec4(1, 2, 3, 4) ``` or a ``` quat(1, 2, 3, 4) ```, depending on the circumstances \- though usually the vector representation is preferred\.  
-``` ((1, 2), (3, 4)) ``` will be interpreted as a ``` mat2(1, 2, 3, 4) ```\.  
-  
-*Note: This feature may not be supported on PyGLM versions prior to 2\.0\.0, so please handle with care\.*  
+Instead of using matrices, you can use matrix\-like lists / tuples in most cases\.  
+For example, you can initialize a matrix with a matrix\-like tuple:  
+``` Python
+>>> print(glm.mat2( ((1, 2), (3, 4)) ))
+[ 1 | 2 ]
+[ 3 | 4 ]
+ ```   
+Or use it on one handside of a numeric operator:  
+``` Python
+>>> m22 = glm.mat2()
+>>> print(m22)
+[ 1 | 0 ]
+[ 0 | 1 ]
+
+>>> print(m22 + ((4, 3), (2, 1)))
+[ 5 | 3 ]
+[ 2 | 2 ]
+ ```  
+It is also accepted by most functions:  
+``` Python
+>>> print(glm.inverse( ((1,2),(3,4)) ))
+[   -2 |    1 ]
+[  1.5 | -0.5 ]
+ ```   
   
 ### Objects that support the buffer protocol \(numpy, bytes\)  
 A few objects in Python support a functionality called the buffer protocol\.&nbsp;&nbsp;  
 One such example would be the Python ``` bytes ``` type or ``` numpy.array ```\.&nbsp;&nbsp;  
 PyGLM also supports this protocol and thus can be converted to or from any other object that supports it, granted it's in a fitting format\.&nbsp;&nbsp;  
-E\.g\. ``` numpy.array(glm.quat(1, 2, 3, 4)) ``` returns ``` array([1., 2., 3., 4.], dtype=float32) ```&nbsp;&nbsp;  
-and ``` glm.quat(numpy.array([1., 2., 3., 4.], dtype="float32")) ``` returns ``` quat(1, 2, 3, 4) ```\.  
+Examples:  
+``` Python
+>>> narr = numpy.array(glm.mat4())
+>>> print(narr)
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]
+ 
+>>> print(glm.mat4(narr))
+[ 1 | 0 | 0 | 0 ]
+[ 0 | 1 | 0 | 0 ]
+[ 0 | 0 | 1 | 0 ]
+[ 0 | 0 | 0 | 1 ]
+ ```  
   
-*Note: objects that use the buffer protocol may request a reference instead of a copy of the object, meaning that if you change the 'copy', you'll also change the original\.*&nbsp;&nbsp;  
-  
-## Members  
-A quaternion has a member for each of it's components\.&nbsp;&nbsp;  
-
-Member|Description
--|-
-w|The scalar part
-x|The first vector part
-y|The second vector part
-z|The last vector part
-  
-  
-Quaternions do not support swizzling\.  
+*Note: objects that use the buffer protocol may request a reference instead of a copy of the object, meaning that if you change the 'copy', you'll also change the original\.*  
   
 ## Methods  
-Any quaternion type implements the following methods:  
+Any matrix type implements the following methods:  
   
-
-Method|Description
--|-
-to\_list|Returns a list containing each component of the quaternion
-to\_tuple|Returns a tuple containing each component of the quaternion
-  
+### Length  
+You can acquire the length of a matrix with the ``` length() ``` method\.  
+It will give you the same result as the builtin ``` len(<matrix>) ``` method\.  
   
 ### The copy protocol  
-Quaternions support the copy protocol \(see [here](https://docs.python.org/3/library/copy.html)\)\.&nbsp;&nbsp;  
-You can use ``` copy.copy(<quat>) ``` or ``` copy.deepcopy(<quat>) ``` to get a copy of a quaternion\.  
+Matrices support the copy protocol \(see [here](https://docs.python.org/3/library/copy.html)\)\.&nbsp;&nbsp;  
+You can use ``` copy.copy(<matrix>) ``` or ``` copy.deepcopy(<matrix>) ``` to get a copy of a matrix\.  
   
 ### Pickling  
-Quaternions support [pickling](https://docs.python.org/3/library/pickle.html#module-interface) \(as of PyGLM 2\.0\.0\), which is Python's serialization method\.  
+Matrices support [pickling](https://docs.python.org/3/library/pickle.html#module-interface) \(as of PyGLM 2\.0\.0\), which is Python's serialization method\.  
   
-## Operators  
-Quaternions support a bunch of operators\.  
-### add \(``` + ``` operator\)  
-Quaternions support component\-wise addition with other quaternions\.&nbsp;&nbsp;  
-``` Python
-sum = quat(1, 2, 3, 4) + quat(5, 6, 7, 8) # returns quat(6, 8, 10, 12)
- ```  
-### sub \(``` - ``` operator\)  
-Quaternions support component\-wise subtraction with other quaternions\.&nbsp;&nbsp;  
-``` Python
-diff = quat(1, 2, 3, 4) + quat(5, 6, 7, 8) # returns quat(-4, -4, -4, -4)
- ```  
-### mul \(``` * ``` operator\)  
-Quaternions support multiplication with other quaternions, vectors and scalars\.&nbsp;&nbsp;  
-  
-##### quat \* quat  
-Multiplying two quaternions will return their cross product\.  
-The cross product of ``` quat(s1, v1) ``` and ``` quat(s2, v2) ``` \(with v1 and v2 being length 3 vectors\) is defined as:  
-``` Python
-quat(
-	s1 * s2 - dot(v1, v2),
-	s1 * v2 + s2 * v1 + cross(v1, v2)
-)
- ```  
+### To list / tuple  
+Any matrix type has a ``` to_list() ``` and a ``` to_tuple() ``` function, which returns the vector's data represented as a list or tuple respectively\.  
 Example:  
 ``` Python
->>> quat(1, 2, 3, 4) * quat(5, 6, 7, 8)
-quat( -60, 12, 30, 24 )
->>> cross(quat(1, 2, 3, 4), quat(5, 6, 7, 8))
-quat( -60, 12, 30, 24 )
+>>> print(glm.mat4().to_list())
+[[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+
+>>> print(glm.mat4().to_tuple())
+((1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0))
  ```  
-  
-##### quat \* scalar  
-Multiplying a quaternion with a scalar will scale each component by the given number\.  
+## Operators  
+Matrix types support a bunch of operators\.  
+### add \(``` + ``` operator\)  
+Matrices support addition with other matrices and numbers\.  
+Only matrices of the same shape and type can be used\.  
 ``` Python
->>> quat(1, 2, 3, 4) * 2
-quat( 2, 4, 6, 8 )
+sum1 = mat2(1, 2, 3, 4) + mat2(1, 0, 1, 0) # returns mat2(2, 2, 4, 4)
+sum2 = mat2(1, 2, 3, 4) + 4                # returns mat2(5, 6, 7, 8)
  ```  
-  
-##### quat \* vec  
-Multiplying a quaternion by a vector \(vec3 or vec4\) will return a rotated vector\.  
-If the vector is on the left side of the equasion, the result will be a vector rotated by the inverse of the quaternion\.  
+Note: Only square matrices allow for left side addition of numbers  
+### sub \(``` - ``` operator\)  
+Matrices support subtraction with other matrices and numbers\.&nbsp;&nbsp;  
 ``` Python
->>> q = quat(radians(vec3(0,90,0))) # yaw = 90°
->>> v = vec3(1,0,0)
->>> q * v
-vec3( 5.96046e-08, 0, -1 )
->>> v * q
-vec3( -1.19209e-07, 0, 1 )
+diff1 = mat2(1, 2, 3, 4) - mat2(1, 0, 1, 0) # returns mat2(0, 2, 2, 4)
+diff2 = mat2(1, 2, 3, 4) - 4                # returns mat2(-3, -2, -1, 0)
  ```  
+Note: Only square matrices allow for left side subtration of numbers  
+### mul \(``` * ``` operator\)  
+Matrices support multiplication with vectors, other matrices and numbers\.&nbsp;&nbsp;  
+Multiplying a matrix with a number multiplies each component with that number\.  
+``` Python
+prod = mat2(1, 2, 3, 4) * 4 # returns mat2(4, 8, 12, 16)
+ ```  
+Multiplying a matrix with a vector is a bit more complex\.  
+If you have a ``` matNxM ``` matrix, you can either  
+left\-side multiply it with a length *M* vector and get a length *N* vector in return  
+``` Python
+prod1 = vec3(7, 8, 9) * mat2x3((1, 2, 3), (4, 5, 6))
+# returns vec2(
+#      7 * 1 + 8 * 2 + 9 * 3,
+#      7 * 4 + 8 * 5 + 9 * 6
+#    )
+#    = vec2(50, 122)
+prodx = vec4(a, b, c, d) * mat3x4((m00, m01, m02, m03), (m10, m11, m12, m13), (m20, m21, m22, m23))
+# returns vec3(
+#      a * m00 + b * m01 + c * m02 + d * m03,
+#      a * m10 + b * m11 + c * m12 + d * m13,
+#      a * m20 + b * m21 + c * m22 + d * m23
+#    )
+ ```  
+or right\-side multiply it with a length *N* vector and get a length *M* vector in return\.  
+``` Python
+prod1 = mat2x3((1, 2, 3), (4, 5, 6)) * vec2(7, 8)
+# returns vec3(
+#      7 * 1 + 8 * 4,
+#      7 * 2 + 8 * 5,
+#      7 * 3 + 8 * 6
+#    )
+#    = vec3(39, 54, 69)
+prodx = mat3x4((m00, m01, m02, m03), (m10, m11, m12, m13), (m20, m21, m22, m23)) * vec3(a, b, c)
+# returns vec4(
+#      a * m10 + b * m10 + c * m20,
+#      a * m11 + b * m11 + c * m21,
+#      a * m12 + b * m12 + c * m22,
+#      a * m13 + b * m13 + c * m23
+#    )
+ ```  
+Now for the most complex part\.  
+Matrix\-matrix multiplication\.  
+You can only multiply a ``` matAxB ``` with a ``` matCxA ``` matrix and it will return a ``` matCxB ``` matrix\.  
+``` Python
+mat2x3() * mat4x2() # returns a mat4x3
+mat3x2() * mat2x4() # error - these matrices are incompatible
+mat2x4() * mat2x4() # error - these matrices are incompatible
+mat2x2() * mat2x2() # returns a mat2x2
+mat3x3() * mat2x3() # returns a mat2x3
+ ```  
+The actual computation is a combination of multiplication and addition\.  
+Okay, so this may be a bit difficult to grasp at first:  
+Each component of the resulting matrix is the sum of each component of the *first* matrix' respective *row*   
+multiplied by the components of the *second* matrix' respective *column*\.  
+**Keep in mind, that glm's columns and rows are in the opposite order**, so this gets even more complicated\.  
+Lets try to visualize it using an example:  
+``` Python
+>>> m24 = glm.mat2x4(1, 2, 3, 4, 5, 6, 7, 8)
+>>> print(m24)
+[ 1 | 2 | 3 | 4 ]
+[ 5 | 6 | 7 | 8 ]
+>>> m22 = glm.mat2(4, 3, 2, 1)
+>>> print(m22)
+[ 4 | 3 ]
+[ 2 | 1 ]
+>>> print(m24 * m22)
+[ 19 | 26 | 33 | 40 ]
+[  7 | 10 | 13 | 16 ]
+
+result = mat2x4(
+		(
+            m24[0, 0] * m22[0, 0] + m24[1, 0] * m22[0, 1],
+		    m24[0, 1] * m22[0, 0] + m24[1, 1] * m22[0, 1],
+		    m24[0, 2] * m22[0, 0] + m24[1, 2] * m22[0, 1],
+		    m24[0, 3] * m22[0, 0] + m24[1, 3] * m22[0, 1]
+		),
+		(
+		    m24[0, 0] * m22[1, 0] + m24[1, 0] * m22[1, 1],
+		    m24[0, 1] * m22[1, 0] + m24[1, 1] * m22[1, 1],
+		    m24[0, 2] * m22[1, 0] + m24[1, 2] * m22[1, 1],
+		    m24[0, 3] * m22[1, 0] + m24[1, 3] * m22[1, 1]
+		)
+	)
+ ```   
 ### matmul \(``` @ ``` operator\)  
 Has the same effects as the ``` * ``` operator, but with the arguments switched\.  
-I\.e\. ``` a * b == b @ a ```  
-### div \(``` / ``` operator\)  
-Quaternions support component wise, right handside division with scalars \(numbers\)\.&nbsp;&nbsp;  
 ``` Python
-quot1 = quat(1, 2, 3, 4) / 2 # returns quat(0.5, 1, 1.5, 2)
+>>> m23 = mat2x3(1, 2, 3, 4, 5, 6)
+>>> m32 = mat3x2(1, 2, 3, 4, 5, 6)
+>>> m23 * m32
+mat3x3(( 9, 12, 15 ), ( 19, 26, 33 ), ( 29, 40, 51 ))
+>>> m23 @ m32
+mat2x2(( 22, 28 ), ( 49, 64 ))
+>>> m32 * m23
+mat2x2(( 22, 28 ), ( 49, 64 ))
+>>> m32 @ m23
+mat3x3(( 9, 12, 15 ), ( 19, 26, 33 ), ( 29, 40, 51 ))
+ ```  
+### div \(``` / ``` operator\)  
+Matrices support division with numbers, vectors and other matrices\.&nbsp;&nbsp;  
+``` Python
+quot = mat2(1, 2, 3, 4) / 2 # returns mat2(0.5, 1, 1.5, 2)
+ ```  
+Only square matrices can support division with other matrices and vectors\.  
+If a matrix is divided by a vectore or vice versa, the matrix is simply inversed \(*LINK GOES HERE*\) and multiplied with that vector instead\.  
+``` Python
+>>> m22 = mat2(1, 2, 3, 4)
+>>> v2 = vec2(5, 6)
+>>> m22 / v2
+vec2( -1, 2 )
+>>> glm.inverse(m22) * v2
+vec2( -1, 2 )
+ ```  
+Division with other matrices follows the same scheme\.  
+The right handside matrix is inversed and then multiplied by the other matrix\.  
+``` Python
+>>> m22 = mat2(1, 2, 3, 4)
+>>> m22 / mat2(8, 7, 6, 5)
+[   8 |   9 ]
+[  -9 | -10 ]
+>>> m22 * glm.inverse(mat2(8, 7, 6, 5))
+[   8 |   9 ]
+[  -9 | -10 ]
  ```  
 ### len  
-The length of a quaternion \(always 4\) can be queried using ``` len() ```\.  
+The length of a matrix \(i\.e\. the column count\) can be queried using ``` len() ```\.  
 ``` Python
-quat_length = len(quat()) # returns 4
+mat_length = len(mat2x4()) # returns 2
  ```  
 ### getitem and setitem \(``` [] ``` operator\)  
-You can get the values of a quaternion using indices\.  
+You can get the values of a matrix using indices\.  
 ``` Python
-q = quat(1, 2, 3, 4)
-print(q[0]) # prints 1.0
-print(q[1]) # prints 2.0
-print(q[2]) # prints 3.0
-print(q[3]) # prints 4.0
+m = mat2x3(1, 2, 3, 4, 5, 6)
+print(m[0])    # prints mvec3(1, 2, 3)
+print(m[1])    # prints mvec3(4, 5, 6)
+print(m[0, 2]) # prints 3
+print(m[1, 0]) # prints 4
  ```  
-Likewise you can set the values\.  
+Note: *mvec is a special vector type, that references the values of the matrix it came from\.  
+I\.e\. if you change the mvec's values, you will do so with the values of the matrix too\.*  
+  
+You can also set the values\.  
 ``` Python
-q    = quat(1, 2, 3, 4)
-q[0] = 9
-print(q.w) # prints 9.0
+>>> m    = mat2(1, 2, 3, 4)
+>>> m[0] = vec2(5, 6)
+>>> print(m)
+[ 5 | 6 ]
+[ 3 | 4 ]
  ```  
 ### contains \(``` in ``` operator\)  
-You can query wether or not a value is contained by a quaternion using the ``` in ``` operator\.  
+You can query wether or not a value is contained by a matrix using the ``` in ``` operator\.  
 ``` Python
-q     = quat(1, 2, 3, 4)
-true  = 2    in q
-false = 2.01 in q
+>>> m = mat2(1, 2, 3, 4)
+>>> vec2(1, 2) in m
+True
+>>> vec2(2, 3) in m
+False
+>>> 3 in m
+True
+>>> 0 in m
+False
  ```  
 ### richcompare \(e\.g\. ``` == ``` operator\)  
-You can compare quaternions using the equality richcompare operators:  
+You can compare matrices using the equals and not\-equals richcompare operators:  
 ``` Python
-quat(1, 0, 0, 0) == quat()            # True
-quat(1, 2, 3, 4) == dquat(1, 2, 3, 4) # False
-quat(1, 2, 3, 4) == vec4(1, 2, 3, 4)  # False
+mat2(1, 2, 3, 4) == mat2(1, 2, 3, 4)                # True
+mat2(1, 2, 3, 4) == mat2(3, 4, 1, 2)                # False
+mat2(1, 2, 3, 4) == mat3(1, 2, 3, 4, 5, 6, 7, 8, 9) # False
 
-vec2(1, 2) != vec2(1, 2)    # False
-vec2(1, 2) != vec2(2, 2)    # True
-vec2(1, 2) != vec3(1, 2, 3) # True
+mat2(1, 2, 3, 4) != mat2(1, 2, 3, 4)                # False
+mat2(1, 2, 3, 4) != mat2(3, 4, 1, 2)                # True
+mat2(1, 2, 3, 4) != mat3(1, 2, 3, 4, 5, 6, 7, 8, 9) # True
  ```  
 ### iter  
-You can generate an iterable from quaternions using ``` iter() ```\.  
+You can generate an iterable from matrices using ``` iter() ```\.  
 ``` Python
-q  = quat(1, 2, 3, 4)
-it = iter(q)
-print(next(it)) # prints 1.0
-print(next(it)) # prints 2.0
-print(next(it)) # prints 3.0
-print(next(it)) # prints 4.0
+m  = mat2(1, 2, 3, 4)
+it = iter(m)
+print(next(it)) # prints mvec2(1, 2)
+print(next(it)) # prints mvec2(3, 4)
  ```  
   
 ### hash  
-You can generate a hash value for quaternions using ``` hash() ```  
+You can generate a hash value for matrices using ``` hash() ```  
 Example:  
 ``` Python
->>> q = quat()
->>> hash(q)
-4797573974374731128
->>> q2 = quat(1, 2, 3, 4)
->>> hash(q2)
-8060046874292968317
+>>> m = mat2()
+>>> hash(m)
+-8340327414932306126
+>>> m2 = mat2(1, 2, 3, 4)
+>>> hash(m2)
+2533527020982565631
  ```
