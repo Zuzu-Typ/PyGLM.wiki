@@ -1,3 +1,10 @@
+# [2.0.0a3](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a3)
++ Added many features to arrays
++ Fixed the way matrices are printed
++ Fixed the buffer protocol for matrices and arrays
++ Improved documentation
++ And much more
+
 # [2.0.0a2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a2)
 + Updated documentation ([#26](https://github.com/Zuzu-Typ/PyGLM/issues/26))
 + Fixed mvec functions ([#96](https://github.com/Zuzu-Typ/PyGLM/issues/96))
