@@ -1,3 +1,7 @@
+# [2.0.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0b1)
++ Added missing boolean operators for bvecs ( [#111](https://github.com/Zuzu-Typ/PyGLM/issues/111) )
++ Added missing vector_relational documentation
+
 # [2.0.0a3](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0a3)
 + Added many features to arrays
 + Fixed the way matrices are printed
