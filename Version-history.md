@@ -1,3 +1,19 @@
+# [2.0.0rc2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0rc2)
+* Fixed buffer type-checking.
+
+# [2.0.0rc1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0rc1)
+* Improved names and map
+
+  + Improved name getter routine for repr() functions
+  + Added `ctype` keyword argument to map() function
+
+* Added rotate_vector extension ( [#114](https://github.com/Zuzu-Typ/PyGLM/issues/114) )
+
+  + Added `rotateX`, `rotateY`, `rotateZ` and `orientation` function.
+  + Extended `rotate` and `slerp` functions.
+
+* Small fixes
+
 # [2.0.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0b1)
 + Added missing boolean operators for bvecs ( [#111](https://github.com/Zuzu-Typ/PyGLM/issues/111) )
 + Added missing vector_relational documentation
