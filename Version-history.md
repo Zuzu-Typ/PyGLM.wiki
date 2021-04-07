@@ -1,3 +1,6 @@
+# [2.0.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0)
+(See changes below)
+
 # [2.0.0rc2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0rc2)
 * Fixed buffer type-checking.
 
