@@ -1,3 +1,10 @@
+# [2.1.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.1.0)
++ Improved array_getbuffer compatibility with different flags.
++ Fixed array initialization from non fortran-contiguous matrix buffers.
++ Added option for custom diagonal matrix elements ([#120](https://github.com/Zuzu-Typ/PyGLM/issues/120))
+
+# [2.0.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.1)
++ Removed checks for strides in mat_getbuffer and checks for non-fortran-contiguity in the remaining getbuffer methods. ([#61](https://github.com/Zuzu-Typ/PyGLM/issues/61))
 # [2.0.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.0.0)
 (See changes below)
 
