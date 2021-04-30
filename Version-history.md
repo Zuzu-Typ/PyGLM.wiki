@@ -1,3 +1,9 @@
+# [2.1.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.1.1)
++ Fixed compilation on clang ([#124](https://github.com/Zuzu-Typ/PyGLM/pull/124))
++ Silenced a compiler warning ([#124](https://github.com/Zuzu-Typ/PyGLM/pull/124))
+
+Changes authored by [@obiwac](https://github.com/obiwac) 
+
 # [2.1.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.1.0)
 + Improved array_getbuffer compatibility with different flags.
 + Fixed array initialization from non fortran-contiguous matrix buffers.
