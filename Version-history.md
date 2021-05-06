@@ -1,3 +1,6 @@
+# [2.2.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.2.0)
++ Added `split_components()` and `reduce()` methods to the array type ([#123](https://github.com/Zuzu-Typ/PyGLM/issues/123))
+
 # [2.1.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.1.1)
 + Fixed compilation on clang ([#124](https://github.com/Zuzu-Typ/PyGLM/pull/124))
 + Silenced a compiler warning ([#124](https://github.com/Zuzu-Typ/PyGLM/pull/124))
