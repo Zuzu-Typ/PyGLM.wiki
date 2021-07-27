@@ -1,3 +1,7 @@
+# [2.2.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.2.1-rev1)
++ Fixed a bug in `pickMatrix()`, where the `center` argument was validated instead of the `delta` argument ([#127](https://github.com/Zuzu-Typ/PyGLM/pull/127))  
+(Fix authored by [@benraziel](https://github.com/benraziel) )
+
 # [2.2.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.2.0)
 + Added `split_components()` and `reduce()` methods to the array type ([#123](https://github.com/Zuzu-Typ/PyGLM/issues/123))
 
