@@ -146,7 +146,7 @@ Update to GLM v0.9.9.7
 # [1.1.4](https://github.com/Zuzu-Typ/PyGLM/releases/tag/1.1.4)
 * Updated licenses
 + Added the license information as 'license' in PyGLM
-~ Switched to the unmodified MIT license in COPYING
++ Switched to the unmodified MIT license in COPYING
 - Removed GLM_LICENSE
 * Updated tests
 added check for version and license
@@ -184,7 +184,7 @@ Fixed big performance loss due to GetBuffer checking
 
 # [0.7.1b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.7.1b1)
 + Added support for all stable extensions
-~ Using glm as gtc and detail namespaces now.
++ Using glm as gtc and detail namespaces now.
 Waiting for fix of several glm issues
 * Better tests and some fixes
 The test suite now tests every one of PyGLM's functions.
@@ -193,23 +193,23 @@ Updated README
 Should fix #35
 + Added support for PyObject_GetBuffer in the unpack functions
 + Added different print-strings for repr
-~ Types display correctly now
-~ Now using pythonic "." namespace separators instead of "::"
++ Types display correctly now
++ Now using pythonic "." namespace separators instead of "::"
 
 # [0.6.1b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.6.1b1)
 Fixed the macro generator function for (mat4x4, vec3).
 Fixed #17
 
 # [0.6.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.6.0b1)
-* Added travis file
-* Update PyGLM_test.py
++ Added travis file
++ Update PyGLM_test.py
 Now forcing type initialization to avoid types not being uninitialized by accident.
-\+ Added support for double, int64, int32, int16, int8, uint64, uint32, uint16, uint8 and bool datatypes.
++ Added support for double, int64, int32, int16, int8, uint64, uint32, uint16, uint8 and bool datatypes.
 (in the process, all functions were rewritten, so some might not work correctly)
-\+ Added glm.silence() function
-~ Updated README
-~ Changed frexp behaviour
-\* Fixes #27
++ Added glm.silence() function
++ Updated README
++ Changed frexp behaviour
++ Fixes #27
 Plus a few other changes.
 
 # [0.5.3b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.5.3b1)
@@ -224,15 +224,15 @@ Also updated to latest glm version
 + func_integer
 Added support for minimal version
 Updated to glm 0.9.9.5
-+Added frexp, ldexp
--removed glm/gtx
++ Added frexp, ldexp
++ removed glm/gtx
 
 # [0.5.1b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.5.1b1)
 + added identity
 + added make_mat* functions
 + added quatLookAt* functions
 + setup.py now checks compatibility
-~ updated a few docs and licenses
++ updated a few docs and licenses
 
 # [0.5.0b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.5.0b1)
 PyGLM was completely rewritten in C++ to provide actual bindings for glm's types and functions.
@@ -254,20 +254,20 @@ Changed MIT license to zlib/libpng
 # [0.4.4b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.4.4b1)
 + Added the Happy Bunny License for GLM_LICENSE and COPYING
 + Added additional Info in the value_ptr() description
-~ Fixed fma() description
-~ Fixed conjugate()
-~ Fixed tquat.__mul__(<numeric>)
-~ Fixed tquat missing CHECKTYPES flag
-~ Fixed sizeof() missing for tquat
-~ Fixed divmod memory leaks (from #6 )
-~ Fixed tvec4(tvec4) initialization
++ Fixed fma() description
++ Fixed conjugate()
++ Fixed tquat.\_\_mul\_\_(<numeric>)
++ Fixed tquat missing CHECKTYPES flag
++ Fixed sizeof() missing for tquat
++ Fixed divmod memory leaks (from #6 )
++ Fixed tvec4(tvec4) initialization
 + Fixed grad4
 
 # [0.4.3b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.4.3b1)
-~ Fixed 3D-simplex noise
-~ Fixed angleAxis (METH_O -> METH_VARARGS)
-~ Corrected glm.fma() description
-~ (other minor fixes)
++ Fixed 3D-simplex noise
++ Fixed angleAxis (METH_O -> METH_VARARGS)
++ Corrected glm.fma() description
++ (other minor fixes)
 
 # [0.4.2b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.4.2b1)
 + Fixed translate() function ( #17 )
@@ -277,23 +277,23 @@ Fixes and improvements
 fix error message in scale()/scale_slow() (#15)
 + Fixed #16
 + Fixed most of #6
-~ Removed old unpacking behaviour
++ Removed old unpacking behaviour
 
 # [0.4b1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.4b1)
 + INCREF and DECREF col_type and row_type of tmatn
-~ Fixed tmat2x2's __repr__ and __str__ functions.
-~ Changed *.__str__() output
-~ Replaced temporary pointers with temporary objects
-~ Improved unary functions
-~ Fixed a few memory leaks from #6
-~ Fixed a typo
-~ Changed development status to BETA
++ Fixed tmat2x2's \_\_repr\_\_ and \_\_str\_\_ functions.
++ Changed *.\_\_str\_\_() output
++ Replaced temporary pointers with temporary objects
++ Improved unary functions
++ Fixed a few memory leaks from #6
++ Fixed a typo
++ Changed development status to BETA
 - Uncommented a lot of now unused internal functions.
 
 # [0.3.4a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.3.4a1)
 + Self-advertisement
 + Added sizeof to gtc namespace
-~ Switched tmatn's str and repr functions.
++ Switched tmatn's str and repr functions.
 + Fixed a typo
 
 # [0.3.3a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.3.3a1)
@@ -314,7 +314,7 @@ add Py_TPFLAGS_CHECKTYPES to each PyTypeObject, it's required for python 2.7 els
 # [0.3.1a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.3.1a1)
 Get an attribute name is different with python2, this fix a segfault when attempting to get/set an attribute like a = vec2(); a.x with python 2.7
 + Fixed #7 .
-+ Fixed tmatn.__imul__ and tmatn.__i[true]div__ crashing with tvecn as argument.
++ Fixed tmatn.\_\_imul\_\_ and tmatn.\_\_i[true]div\_\_ crashing with tvecn as argument.
 + Fixed a couple of memory leaks from #6 .
 
 # [0.3.0a1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/0.3.0a1)
