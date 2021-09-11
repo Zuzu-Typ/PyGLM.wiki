@@ -1,3 +1,13 @@
+# [2.4.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.4.0)
+* Added bitwise operators to int vec types ([#135](https://github.com/Zuzu-Typ/PyGLM/issues/135))
+  + Added invert operator
+  + Added bitwise-and operator
+  + Added bitwise-or operator
+  + Added bitwise-xor operator
+  + Added lshift operator
+  + Added rshift operator
+* Improved array sorting algorithm
+
 # [2.3.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.3.1)
 + Fixed CodeQL alerts
 + Fixed Python 3.10 incompatibility 
