@@ -1,3 +1,10 @@
+# [2.5.2](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.5.2)
++ Fixed tuple type checking ([#153](https://github.com/Zuzu-Typ/PyGLM/issues/153))
++ Added official support for Python 3.10
+
+# [2.5.1](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.5.1)
++ Fixed mvec instantiation ([#152](https://github.com/Zuzu-Typ/PyGLM/issues/152))
+
 # [2.5.0](https://github.com/Zuzu-Typ/PyGLM/releases/tag/2.5.0)
 + Enhancements related to [#139](https://github.com/Zuzu-Typ/PyGLM/issues/139)
   + `rotate`, `translate` and `scale` no longer require an input matrix
